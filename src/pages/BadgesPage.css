@@ -1,0 +1,329 @@
+/* ROZET KARTLARI */
+.badge-card {
+  position: relative;
+  cursor: pointer;
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.45s ease;
+  will-change: transform;
+  isolation: isolate;
+}
+
+.badge-card:hover {
+  transform: translateY(-8px) scale(1.05) !important;
+}
+
+/* ROZET İPUCU */
+.badge-tooltip {
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  background: rgba(8, 8, 10, 0.92);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  color: rgba(255, 255, 255, 0.92);
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 999;
+  pointer-events: none;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.6),
+    0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  will-change: transform, opacity;
+}
+
+.badge-tooltip::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  background: rgba(8, 8, 10, 0.92);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+  rotate: -45deg;
+}
+
+.badge-card:hover .badge-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/*  KİLİTLİ ROZET KATMANI */
+.badge-lock {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.42);
+  border-radius: inherit;
+  font-size: 18px;
+  backdrop-filter: blur(4px) brightness(0.75);
+  -webkit-backdrop-filter: blur(4px) brightness(0.75);
+  color: rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/*  PARLAMA EFEKTLERİ (SHINE ANIMATIONS) */
+.badge-shine {
+  position: absolute;
+  inset: -200%;
+  background: linear-gradient(
+    108deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.11) 50%,
+    rgba(255, 255, 255, 0.04) 54%,
+    transparent 62%
+  );
+  animation: badgeShine 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  pointer-events: none;
+  transform: translateZ(0);
+}
+
+@keyframes badgeShine {
+  0%   { transform: translateX(-80%) rotate(28deg) translateZ(0); }
+  100% { transform: translateX(80%)  rotate(28deg) translateZ(0); }
+}
+
+.xp-shine {
+  position: absolute;
+  inset: -250%;
+  background: linear-gradient(
+    118deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.06) 50%,
+    transparent 70%
+  );
+  animation: badgeShine 8s linear infinite;
+  pointer-events: none;
+  transform: translateZ(0);
+}
+
+/* RARITY GLOW PULSE (LEGENDARY / EPIC) */
+@keyframes legendaryPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.55), 0 0 60px rgba(251, 191, 36, 0.15); }
+  50%       { box-shadow: 0 0 36px rgba(251, 191, 36, 0.85), 0 0 90px rgba(251, 191, 36, 0.28); }
+}
+
+@keyframes epicPulse {
+  0%, 100% { box-shadow: 0 0 18px rgba(168, 85, 247, 0.45); }
+  50%       { box-shadow: 0 0 30px rgba(168, 85, 247, 0.70); }
+}
+
+.badge-card.legendary-glow { animation: legendaryPulse 2.8s ease-in-out infinite; }
+.badge-card.epic-glow      { animation: epicPulse 3.2s ease-in-out infinite; }
+
+/* BAŞARI BİLDİRİM POPUP'I (ACHIEVEMENT POPUP) */
+.achievement-popup {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  background: rgba(12, 17, 32, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border-radius: 22px;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 310px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.7),
+    0 1px 0 rgba(255, 255, 255, 0.07) inset;
+  animation: popupIn 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.4) forwards;
+  will-change: transform, opacity;
+}
+
+.achievement-popup::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    rgba(251, 191, 36, 0.08) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.achievement-icon {
+  font-size: 38px;
+  filter: drop-shadow(0 4px 12px rgba(251, 191, 36, 0.4));
+  flex-shrink: 0;
+}
+
+.achievement-title {
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(251, 191, 36, 0.7);
+  font-weight: 800;
+}
+
+.achievement-name {
+  font-size: 15px;
+  font-weight: 800;
+  margin-top: 3px;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.achievement-xp {
+  font-size: 12px;
+  margin-top: 5px;
+  color: #fbbf24;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.achievement-xp::before {
+  content: "✦";
+  font-size: 9px;
+  opacity: 0.8;
+}
+
+@keyframes popupIn {
+  0% {
+    opacity: 0;
+    transform: translateX(40px) scale(0.88) translateZ(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1) translateZ(0);
+  }
+}
+
+@keyframes popupOut {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1) translateZ(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(40px) scale(0.88) translateZ(0);
+  }
+}
+
+.achievement-popup.exiting {
+  animation: popupOut 0.4s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+/* KÜÇÜK İSTATİSTİK KARTLARI */
+.mini-stat {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.mini-stat::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+}
+
+.mini-stat:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.09);
+  transform: translateY(-2px);
+}
+
+.mini-stat-label {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.38);
+  font-weight: 700;
+}
+
+.mini-stat-value {
+  margin-top: 5px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/* LEVEL BADGE  */
+.level-badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border: 2px solid rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 900;
+  color: #1a0a00;
+  box-shadow: 0 4px 12px rgba(251, 191, 36, 0.5);
+  z-index: 2;
+}
+
+/* PROGRESS BAR ANİMASYONU */
+@keyframes progressFill {
+  from { width: 0%; }
+}
+
+.progress-bar-fill {
+  animation: progressFill 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: 0.2s;
+}
+
+/* ROZET GRİD ENTRİ ANİMASYONU */
+@keyframes cardReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.badge-card {
+  animation: cardReveal 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+

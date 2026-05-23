@@ -1,0 +1,330 @@
+.pomodoro-page {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 120px;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* HEADER */
+.header {
+  width: 100%;
+  margin-bottom: 26px;
+}
+
+.header h1 {
+  font-size: 42px;
+  font-weight: 900;
+  color: white;
+}
+
+.header p {
+  color: rgba(255,255,255,0.45);
+  font-size: 15px;
+}
+
+/* LEVEL */
+.level-card {
+  width: 100%;
+  padding: 22px;
+  border-radius: 26px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 26px;
+}
+
+.level-info {
+  display: flex;
+  justify-content: space-between;
+}
+
+.label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+}
+
+.level-number {
+  font-size: 48px;
+  font-weight: 900;
+}
+
+.xp-box {
+  text-align: right;
+  color: white;
+}
+
+.progress-bar {
+  margin-top: 18px;
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar div {
+  height: 100%;
+  background: #e8735a;
+}
+
+/* MODES */
+.mode-switch {
+  display: flex;
+  gap: 6px;
+  background: rgba(0,0,0,0.28);
+  padding: 6px;
+  border-radius: 999px;
+  margin-bottom: 34px;
+}
+
+.mode-switch button {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.5);
+  cursor: pointer;
+}
+
+.mode-switch .active {
+  background: rgba(255,255,255,0.95);
+  color: #111;
+}
+
+/* TASK */
+.task-select {
+  width: 100%;
+  height: 54px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: white;
+  margin-bottom: 24px;
+  padding: 0 15px;
+}
+
+.task-select option,
+.task-option {
+  background-color: #1f2937 !important;
+  color: #ffffff !important;
+}
+
+.task-select option:hover,
+.task-select option:focus,
+.task-select option:active,
+.task-option:hover {
+  background-color: #374151 !important;
+  color: #ffffff !important;
+}
+
+/* TIMER */
+.timer-wrapper {
+  position: relative;
+  margin-bottom: 34px;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.glow {
+  position: absolute;
+  inset: -40px;
+  border-radius: 50%;
+  filter: blur(80px);
+  transition: all 0.6s ease;
+}
+
+/* CONTROLS */
+.controls {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.start {
+  height: 58px;
+  padding: 0 46px;
+  border-radius: 999px;
+  border: none;
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.reset {
+  height: 58px;
+  padding: 0 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.05);
+  color: white;
+  cursor: pointer;
+}
+
+/* MUSIC CONTROLS */
+.music-controls {
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.music-btn {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 10px 20px;
+  border-radius: 999px;
+  color: rgba(255,255,255,0.6);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.music-btn:hover {
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+
+.music-btn.active {
+  background: #5a9e8f;
+  color: white;
+  border-color: transparent;
+}
+
+.youtube-input-box {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 400px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.youtube-input-box input {
+  flex: 1;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  padding: 0 12px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.youtube-input-box input:focus {
+  border-color: #5a9e8f;
+}
+
+.clear-link-btn {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: rgba(232, 115, 90, 0.15);
+  border: 1px solid rgba(232, 115, 90, 0.3);
+  color: #e8735a;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.clear-link-btn:hover {
+  background: #e8735a;
+  color: white;
+}
+
+/* MINI STATS */
+.mini-stats {
+  width: 100%;
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+}
+
+.mini-stats div {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.05);
+  text-align: center;
+  color: rgba(255,255,255,0.5);
+}
+
+.mini-stats span {
+  display: block;
+  font-size: 30px;
+  font-weight: 800;
+  color: white;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================================
+   💥 ZEN MOD SİHİRLİ GEÇİŞ CSS SINIFLARI (YENİ)
+   ======================================================== */
+
+/* Tüm gizlenecek elementlere pürüzsüz geçiş efekti veriyoruz */
+.hide-in-zen {
+  transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), 
+              transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), 
+              visibility 0.6s;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Zen mod tetiklendiğinde gizlenecek sınıfları uçuruyoruz */
+.zen-mode-active .hide-in-zen {
+  opacity: 0 !important;
+  transform: translateY(-15px);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* İstatistikleri aşağı doğru kaydırarak gizle */
+.zen-mode-active .mini-stats.hide-in-zen {
+  transform: translateY(15px);
+}
+
+/* Zen mod aktifken sayfayı dikeyde tam ortala */
+.zen-mode-active {
+  justify-content: center;
+  padding-bottom: 0px;
+  height: 80vh; /* Ekranı ortalamak için yükseklik veriyoruz */
+}
+
+/* Sayacı zen modda odak noktası yapmak için hafif büyütebiliriz */
+.zen-mode-active .timer-wrapper {
+  transform: scale(1.08);
+}
+
+/* XP Float Animasyonu */
+.xp-floating-text {
+  position: absolute;
+  font-size: 24px;
+  font-weight: 900;
+  color: #10b981;
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+  pointer-events: none;
+  z-index: 999;
+  animation: floatUpAndFade 1.5s ease-out forwards;
+}
+
+@keyframes floatUpAndFade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -30px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -120px) scale(0.9);
+  }
+}
